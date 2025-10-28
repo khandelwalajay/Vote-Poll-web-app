@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><title>Home</title></head>
+<body>
+  <h1>Welcome</h1>
+  {% if user.is_authenticated %}
+    <p>Hello {{ user.first_name }} ({{ user.phone_number }})</p>
+    <p><a href="{% url 'accounts:logout' %}">Logout</a></p>
+  {% else %}
+    <p><a href="{% url 'accounts:login' %}">Login</a> | <a href="{% url 'accounts:signup' %}">Signup</a></p>
+  {% endif %}
+</body>
+</html>
